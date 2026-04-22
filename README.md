@@ -1,8 +1,15 @@
 # lead-finder
 
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Tests](https://img.shields.io/badge/tests-32%20passing-brightgreen.svg)
+![Status](https://img.shields.io/badge/status-portfolio-orange.svg)
+
 > A small CLI that finds local businesses with no website on Google, ranks them by how established they look, and exports a clean CSV of qualified leads for cold-call outreach.
 
 Built for small web-dev freelancers who sell websites to local businesses and need a reproducible way to surface prospects.
+
+> ⚠️ **Portfolio project** — showcased for code review. To run it yourself, you'll need your own Google Cloud API key (free tier is plenty).
 
 ---
 
@@ -23,7 +30,31 @@ Scraping Google Maps by hand works for 10 leads and breaks down at 100. `lead-fi
 - **Resilient**: exponential-backoff retries on rate limits and transient failures; a single city failure never crashes the run.
 - **Verbose logging** (`-v`, `-vv`) and a progress bar so long searches don't look frozen.
 - **`--dry-run`** to preview the lead count and filter breakdown without writing the CSV.
-- **Unit tested** (pure business logic) with `pytest`.
+- **Unit tested** (pure business logic) with `pytest` — 32 tests, zero network calls.
+
+---
+
+## Sample run
+
+Searching 2 Manitoba cities for plumbers without websites:
+
+```
+$ lead-finder --category "plumber" --cities "Winnipeg,Brandon" --limit 20
+
+INFO lead_finder: Searching 'plumber' across 2 cities
+Cities: 100%|████████████████████████| 2/2 [00:13<00:00,  6.71s/city]
+
+==================================================
+Summary
+==================================================
+  Total places fetched      : 82
+  Unique after dedupe       : 81
+  Filtered out (has website): 64
+  Filtered out (<min reviews): 8
+  Kept                      : 9
+```
+
+**Result:** 9 qualified leads from 82 searched (~11% conversion). 64 already had websites and were correctly filtered out.
 
 ---
 
@@ -36,7 +67,7 @@ rating, total_reviews, hours_today, place_id, status, notes
 
 `status` defaults to `not_called` and `notes` is empty — fill them in as you work the list.
 
-*[screenshot placeholder — drop a screenshot of `leads.csv` opened in Excel here]*
+![CSV preview](docs/screenshot-csv.png)
 
 ---
 
@@ -53,7 +84,8 @@ python --version
 ### 2. Clone / open the project folder
 
 ```powershell
-cd C:\Users\User\Desktop\lead-finder
+git clone https://github.com/<your-username>/lead-finder.git
+cd lead-finder
 ```
 
 ### 3. Create and activate a virtual environment
@@ -160,6 +192,28 @@ For a deeper module-level writeup, see [docs/architecture.md](docs/architecture.
 
 ---
 
+## Project structure
+
+```
+lead-finder/
+├── src/lead_finder/
+│   ├── cli.py              # argparse entry point
+│   ├── config.py           # env loading + validation
+│   ├── places_client.py    # Google Places API wrapper with retry
+│   ├── filters.py          # lead qualification rules
+│   └── exporter.py         # CSV writing
+├── tests/
+│   ├── test_filters.py     # 24 tests
+│   └── test_exporter.py    # 8 tests
+├── docs/
+│   └── architecture.md
+├── pyproject.toml
+├── requirements.txt
+└── .env.example
+```
+
+---
+
 ## Running the tests
 
 ```powershell
@@ -167,13 +221,13 @@ pip install -e ".[dev]"
 pytest
 ```
 
-Tests are hermetic — no network calls. They cover the filtering rules and CSV exporter.
+Tests are hermetic — no network calls. They cover the filtering rules and CSV exporter against fixture data.
 
 ---
 
 ## Limitations & future work
 
-- **No email addresses.** The Places API doesn't return business emails. Phone + Google Maps URL is what you get; plan your outreach around that.
+- **No email addresses.** The Places API doesn't return business emails by design. Phone + Google Maps URL is what you get; plan your outreach around that.
 - **No cross-run dedupe.** Each invocation is stateless. Run the same command twice and you get the same CSV twice.
 - **Single category per run.** Want three categories? Three commands.
 - **Text Search recall ceiling.** Google caps Text Search at ~60 results per query (3 pages × 20). Dense cities may have more businesses than this surfaces.
