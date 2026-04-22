@@ -1,0 +1,9 @@
+﻿Business_name,category,city,address,phone,google_maps_url,rating,total_reviews,hours_today,place_id,status,notes
+Prairie Edge Landscaping,landscaping,Winnipeg,"123 Example Ave, Winnipeg, MB",(204) 555-0101,https://maps.google.com/?cid=1,4.8,47,Wednesday: 8AM-6PM,ChIJ_sample_001,not_called,
+Heartland Lawn Care,landscaping,Brandon,"456 Sample St, Brandon, MB",(204) 555-0102,https://maps.google.com/?cid=2,4.9,34,Wednesday: 7AM-5PM,ChIJ_sample_002,not_called,
+North Star Grounds,landscaping,Steinbach,"789 Demo Rd, Steinbach, MB",(204) 555-0103,https://maps.google.com/?cid=3,5,28,Wednesday: 8AM-6PM,ChIJ_sample_003,not_called,
+Riverside Yard Works,landscaping,Winkler,"321 Test Blvd, Winkler, MB",(204) 555-0104,https://maps.google.com/?cid=4,4.7,22,Wednesday: 8AM-5PM,ChIJ_sample_004,not_called,
+Sunrise Outdoor Services,landscaping,Portage la Prairie,"654 Fake Ln, Portage, MB",(204) 555-0105,https://maps.google.com/?cid=5,4.6,19,Wednesday: 7AM-6PM,ChIJ_sample_005,not_called,
+Evergreen Property Care,landscaping,Winnipeg,"987 Mock Dr, Winnipeg, MB",(204) 555-0106,https://maps.google.com/?cid=6,4.9,15,Wednesday: 8AM-5PM,ChIJ_sample_006,not_called,
+Maple Leaf Landscapes,landscaping,Brandon,"246 Dummy St, Brandon, MB",(204) 555-0107,https://maps.google.com/?cid=7,4.5,12,Wednesday: 8AM-4PM,ChIJ_sample_007,not_called,
+Greenfield Outdoor Co,landscaping,Winnipeg,"135 Sample Way, Winnipeg, MB",(204) 555-0108,https://maps.google.com/?cid=8,4.8,9,Wednesday: 9AM-5PM,ChIJ_sample_008,not_called,
